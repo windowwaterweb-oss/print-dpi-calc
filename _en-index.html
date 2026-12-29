@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print DPI Calculator — Bleed & mm to px Converter (Free)</title>
+<meta name="description" content="Free print DPI calculator: enter finished size in mm or inches plus bleed, safe margin and DPI to get exact finished and bleed-included pixel sizes, safe area, aspect ratio, a live SVG trim/bleed preview and a copy-ready print-shop memo. Presets for US business card 3.5×2 in, US Letter, EU/KR 90×50 mm card, A4, poster, vinyl banner and sticker.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://windowwaterweb-oss.github.io/print-dpi-calc/en/">
+<link rel="alternate" hreflang="ko" href="https://windowwaterweb-oss.github.io/print-dpi-calc/">
+<link rel="alternate" hreflang="en" href="https://windowwaterweb-oss.github.io/print-dpi-calc/en/">
+<link rel="alternate" hreflang="x-default" href="https://windowwaterweb-oss.github.io/print-dpi-calc/">
+<meta name="theme-color" content="#0b1b3a">
+<meta property="og:site_name" content="WindowWaterWeb Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://windowwaterweb-oss.github.io/print-dpi-calc/en/">
+<meta property="og:title" content="Print DPI Calculator — Bleed & mm to px Converter (Free)">
+<meta property="og:description" content="Enter size, bleed, safe margin and DPI → finished px, work-canvas px, safe area, SVG trim preview and a copy-ready print-shop memo. 8 global presets. Free, no signup.">
+<meta property="og:image" content="https://windowwaterweb-oss.github.io/print-dpi-calc/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Print DPI Calculator — Bleed & mm to px Converter (Free)">
+<meta name="twitter:description" content="Enter size, bleed, safe margin and DPI → finished px, work-canvas px, safe area, SVG trim preview and a copy-ready print-shop memo. 8 global presets. Free, no signup.">
+<meta name="twitter:image" content="https://windowwaterweb-oss.github.io/print-dpi-calc/og-en.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1b3a'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='%235ef2b0' font-family='sans-serif' font-weight='700'%3Emm%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Print DPI Calculator — Bleed & mm to px Converter (Free)","url":"https://windowwaterweb-oss.github.io/print-dpi-calc/en/","description":"Free print DPI calculator: enter finished size in mm or inches plus bleed, safe margin and DPI to get exact finished and bleed-included pixel sizes, safe area, aspect ratio, a live SVG trim/bleed preview and a copy-ready print-shop memo. Presets for US business card 3.5×2 in, US Letter, EU/KR 90×50 mm card, A4, poster, vinyl banner and sticker.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"WindowWaterWeb Tools","url":"https://windowwaterweb-oss.github.io/print-dpi-calc/"},"about":{"@type":"SoftwareApplication","name":"Print DPI Calculator — Bleed & mm to px Converter","url":"https://windowwaterweb-oss.github.io/print-dpi-calc/en/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pixels is a 3.5×2 in business card at 300 DPI?","acceptedAnswer":{"@type":"Answer","text":"A 3.5×2 in (88.9×50.8 mm) US business card at 300 DPI is 1,050×600 px. Add 0.125 in (3.175 mm) bleed on each side and the work canvas is 3.75×2.25 in (95.25×57.15 mm) → 1,125×675 px. With a 0.125 in safe margin, keep text and logos inside 3.25×1.75 in (975×525 px)."}},{"@type":"Question","name":"What is bleed and how much do I need?","acceptedAnswer":{"@type":"Answer","text":"Bleed is extra artwork beyond the trim line so small cutting shifts never leave a white edge. Cards, flyers and brochures usually need 0.125 in (3 mm) on each side; posters 0.125–0.25 in (3–6 mm); large vinyl banners are often cut flush (0) or given 0.25–0.5 in for eyelets and hemming. The work canvas is the finished size plus bleed on both sides — build your file at that size."}},{"@type":"Question","name":"What DPI should I use for print?","acceptedAnswer":{"@type":"Answer","text":"Use 300 DPI at final size for anything held in the hand — business cards, flyers, books. Use 150–200 DPI for posters read from 1–2 m, and 72–150 DPI for large banners viewed from several metres. Going far above what the viewing distance needs only makes the file heavier."}},{"@type":"Question","name":"How do I convert mm (or inches) to pixels at 300 DPI?","acceptedAnswer":{"@type":"Answer","text":"px = mm ÷ 25.4 × DPI, or px = inches × DPI. Example: A4 at 210 mm @ 300 DPI → 210 ÷ 25.4 × 300 = 2,480 px; 8.5 in @ 300 DPI = 2,550 px. To go the other way: mm = px × 25.4 ÷ DPI."}},{"@type":"Question","name":"What is a safe margin (safe area)?","acceptedAnswer":{"@type":"Answer","text":"The safe area is the zone inside the trim line where text, logos and QR codes stay clear of cutting drift — typically 0.125–0.25 in (3–6 mm) on each side. For perfect-bound books, add a separate gutter allowance of 0.4–0.6 in (10–15 mm) on the spine side."}}]}
+</script>
+<link rel="stylesheet" href="../calc.css">
+<style>
+  body { word-break: normal; }
+  body.embed .embed-hide { display: none; }
+  label.f span.u { display: inline; margin: 0; font-size: inherit; color: inherit; font-weight: inherit; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">Free print tool · No signup · Runs in your browser</span>
+      <a class="langswitch" href="../">한국어판 →</a>
+    </div>
+    <h1>Print DPI Calculator — <em>Bleed &amp; mm to px Converter</em></h1>
+    <p class="sub">Enter finished size, bleed, safe margin and DPI (in millimetres or inches) to get exact finished pixels, bleed-included work-canvas pixels, safe area, aspect ratio, a live trim-line preview and a copy-ready print-shop memo. Your numbers never leave this browser.</p>
+    <div class="hero-notes">
+      <span class="pill">8 global presets</span>
+      <span class="pill">mm / inch toggle</span>
+      <span class="pill">Live trim &amp; bleed preview</span>
+      <span class="pill">Copy print-shop memo</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" id="calc">
+      <h2><span class="num">1</span> Print size, bleed &amp; DPI calculator</h2>
+      <p class="lead">Pick a preset or type your own numbers. The preview and results update instantly.</p>
+
+      <div class="step">
+        <div class="step-title"><b>Presets</b><span>8 common print sizes · click to fill size, bleed and DPI</span></div>
+        <div class="presets" id="presets" role="group" aria-label="Print size presets"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-title"><b>Size · bleed · resolution</b><span id="unitNote">Units: inches · editing any value switches to Custom</span></div>
+        <div class="variant" role="group" aria-label="Units">
+          <span class="vlab">Units</span>
+          <button type="button" class="vbtn active" data-unit="in">Inches (in)</button>
+          <button type="button" class="vbtn" data-unit="mm">Millimetres (mm)</button>
+        </div>
+        <div class="inputs">
+          <div class="field"><label class="f" for="inW"><span>Finished width</span>W (<span class="u">in</span>)</label><input id="inW" type="number" inputmode="decimal" min="0.01" step="0.01" aria-label="Finished width"></div>
+          <div class="field"><label class="f" for="inH"><span>Finished height</span>H (<span class="u">in</span>)</label><input id="inH" type="number" inputmode="decimal" min="0.01" step="0.01" aria-label="Finished height"></div>
+          <div class="field"><label class="f" for="inB"><span>Extra around trim</span>Bleed (<span class="u">in</span>)</label><input id="inB" type="number" inputmode="decimal" min="0" step="0.005" aria-label="Bleed"></div>
+          <div class="field"><label class="f" for="inS"><span>Keep text inside</span>Safe margin (<span class="u">in</span>)</label><input id="inS" type="number" inputmode="decimal" min="0" step="0.005" aria-label="Safe margin"></div>
+          <div class="field f-dpi"><label class="f" for="inD"><span>Resolution</span>DPI</label><input id="inD" type="number" inputmode="numeric" min="30" max="2400" step="1" aria-label="Resolution in DPI"></div>
+        </div>
+        <div class="chips" id="dpiChips" aria-label="Quick DPI"></div>
+      </div>
+
+      <div class="stage">
+        <div class="preview">
+          <svg id="preview" role="img" aria-label="Trim, bleed and safe-area preview" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            <span class="lg"><span class="sw blue"></span>Bleed (work area)</span>
+            <span class="lg"><span class="sw red dash"></span>Trim line (finished size)</span>
+            <span class="lg"><span class="sw green dash"></span>Safe margin</span>
+          </div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="rrow">
+            <div class="rlab">Finished size<small>Actual trimmed size</small></div>
+            <div class="rval"><b id="oFinished">—</b><span id="oFinishedMm">—</span></div>
+          </div>
+          <div class="rrow">
+            <div class="rlab">Work canvas<small>Incl. bleed — build your file at this size</small></div>
+            <div class="rval"><b class="big" id="oWork">—</b><span id="oWorkMm">—</span></div>
+          </div>
+          <div class="rrow">
+            <div class="rlab">Safe area<small>Keep text &amp; logos inside</small></div>
+            <div class="rval"><b id="oSafe">—</b><span id="oSafeMm">—</span></div>
+          </div>
+          <div class="rrow">
+            <div class="rlab">Aspect ratio</div>
+            <div class="rval"><b id="oRatio">—</b><span id="oRatioNote">width : height</span></div>
+          </div>
+          <div class="color-note" id="oColor">Color mode <b>CMYK</b> · 100% K for black text · outlined fonts · embedded images</div>
+        </div>
+      </div>
+
+      <div class="warns" id="warns" aria-live="polite"></div>
+
+      <div class="copybar">
+        <button class="copybtn" id="copyBtn" type="button">📋 Copy print-shop memo</button>
+        <details class="memo">
+          <summary>Memo preview</summary>
+          <pre id="memoPreview"></pre>
+        </details>
+      </div>
+      <div id="toast" role="status" aria-live="assertive"></div>
+    </section>
+
+    <section class="card" id="convert">
+      <h2><span class="num">2</span> mm ↔ px Converter</h2>
+      <p class="lead">Converts both ways at the DPI selected above (<b id="cvtDpi">300</b> DPI). Type in either box and the other updates instantly.</p>
+      <div class="cvt">
+        <div>
+          <label class="f" for="cvtMm"><span>Millimetres</span>mm</label>
+          <input id="cvtMm" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Millimetres">
+        </div>
+        <div class="arrow">⇄</div>
+        <div>
+          <label class="f" for="cvtPx"><span>Pixels</span>px</label>
+          <input id="cvtPx" type="number" inputmode="numeric" min="0" step="1" aria-label="Pixels">
+        </div>
+      </div>
+      <p class="hint" id="cvtHint">px = mm ÷ 25.4 × DPI · 1 in = 25.4 mm → px = inches × DPI</p>
+    </section>
+
+    <section class="card embed-hide" id="spec">
+      <h2><span class="num">3</span> Common print sizes at a glance</h2>
+      <p class="lead">Quick reference for the 8 presets — finished size, bleed, DPI and the exact pixel dimensions to build your file at.</p>
+      <div class="tablewrap"><table class="spec">
+        <thead><tr><th>Item</th><th>Finished size</th><th>Bleed</th><th>DPI</th><th>Finished px</th><th>Work px (incl. bleed)</th></tr></thead>
+        <tbody>
+          <tr><th>US Business Card</th><td>3.5 × 2 in (88.9 × 50.8 mm)</td><td>0.125 in (3.175 mm)</td><td>300 DPI</td><td>1,050 × 600 px</td><td><b>1,125 × 675 px</b></td></tr>
+          <tr><th>EU / KR Card</th><td>90 × 50 mm (3.54 × 1.97 in)</td><td>2 mm (0.079 in)</td><td>300 DPI</td><td>1,063 × 591 px</td><td><b>1,110 × 638 px</b></td></tr>
+          <tr><th>US Letter</th><td>8.5 × 11 in (215.9 × 279.4 mm)</td><td>0.125 in (3.175 mm)</td><td>300 DPI</td><td>2,550 × 3,300 px</td><td><b>2,625 × 3,375 px</b></td></tr>
+          <tr><th>A4</th><td>210 × 297 mm (8.27 × 11.69 in)</td><td>3 mm (0.118 in)</td><td>300 DPI</td><td>2,480 × 3,508 px</td><td><b>2,551 × 3,579 px</b></td></tr>
+          <tr><th>A5 Flyer</th><td>148 × 210 mm (5.83 × 8.27 in)</td><td>3 mm (0.118 in)</td><td>300 DPI</td><td>1,748 × 2,480 px</td><td><b>1,819 × 2,551 px</b></td></tr>
+          <tr><th>Poster 18×24 in</th><td>18 × 24 in (457.2 × 609.6 mm)</td><td>0.125 in (3.175 mm)</td><td>150 DPI</td><td>2,700 × 3,600 px</td><td><b>2,738 × 3,638 px</b></td></tr>
+          <tr><th>Vinyl Banner</th><td>72 × 36 in (1828.8 × 914.4 mm)</td><td>0.25 in (6.35 mm)</td><td>100 DPI</td><td>7,200 × 3,600 px</td><td><b>7,250 × 3,650 px</b></td></tr>
+          <tr><th>Sticker 2×2 in</th><td>2 × 2 in (50.8 × 50.8 mm)</td><td>0.125 in (3.175 mm)</td><td>300 DPI</td><td>600 × 600 px</td><td><b>675 × 675 px</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="mininote">Bleed, safe margin and resolution vary by printer and product. Always check your print shop's template before ordering.</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2><span class="num">4</span> Frequently asked questions (FAQ)</h2>
+      <div class="faq-item">
+        <h3>How many pixels is a 3.5×2 in business card at 300 DPI?</h3>
+        <p>A 3.5×2 in (88.9×50.8 mm) US business card at 300 DPI is 1,050×600 px. Add 0.125 in (3.175 mm) bleed on each side and the work canvas is 3.75×2.25 in (95.25×57.15 mm) → 1,125×675 px. With a 0.125 in safe margin, keep text and logos inside 3.25×1.75 in (975×525 px).</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is bleed and how much do I need?</h3>
+        <p>Bleed is extra artwork beyond the trim line so small cutting shifts never leave a white edge. Cards, flyers and brochures usually need 0.125 in (3 mm) on each side; posters 0.125–0.25 in (3–6 mm); large vinyl banners are often cut flush (0) or given 0.25–0.5 in for eyelets and hemming. The work canvas is the finished size plus bleed on both sides — build your file at that size.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What DPI should I use for print?</h3>
+        <p>Use 300 DPI at final size for anything held in the hand — business cards, flyers, books. Use 150–200 DPI for posters read from 1–2 m, and 72–150 DPI for large banners viewed from several metres. Going far above what the viewing distance needs only makes the file heavier.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I convert mm (or inches) to pixels at 300 DPI?</h3>
+        <p>px = mm ÷ 25.4 × DPI, or px = inches × DPI. Example: A4 at 210 mm @ 300 DPI → 210 ÷ 25.4 × 300 = 2,480 px; 8.5 in @ 300 DPI = 2,550 px. To go the other way: mm = px × 25.4 ÷ DPI.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is a safe margin (safe area)?</h3>
+        <p>The safe area is the zone inside the trim line where text, logos and QR codes stay clear of cutting drift — typically 0.125–0.25 in (3–6 mm) on each side. For perfect-bound books, add a separate gutter allowance of 0.4–0.6 in (10–15 mm) on the spine side.</p>
+      </div>
+    </section>
+
+    <section class="card embed-hide" id="tips">
+      <h2><span class="num">5</span> Pre-flight checks before you send to print</h2>
+      <div class="tips">
+        <div class="tip"><b>Bleed is for backgrounds only.</b> Extend backgrounds and photos to the full work size; keep text and logos inside the safe margin.</div>
+        <div class="tip"><b>Respect the safe margin.</b> 0.125 in (3 mm) inside the trim for cards and flyers; 0.25 in (6 mm) for posters and large format.</div>
+        <div class="tip"><b>Match DPI to viewing distance.</b> 300 DPI at final size for hand-held print, 150–200 DPI for posters, 72–150 DPI for vinyl banners.</div>
+        <div class="tip"><b>Use 100% K for small black text.</b> Rich-black CMYK builds can blur or ghost small type on press.</div>
+        <div class="tip"><b>Outline fonts and embed images.</b> Hand off a PDF/X file with 0.125 in bleed and crop marks so nothing reflows at the printer.</div>
+        <div class="tip"><b>Work at 1:10 scale for huge banners.</b> A 72×36 in banner at 100 DPI is 7,200×3,600 px; 7.2×3.6 in @ 1,000 DPI gives the same pixels in a much lighter file.</div>
+      </div>
+    </section>
+
+    <section class="card" id="embed">
+      <h2><span class="num">6</span> Embed This Free Calculator</h2>
+      <p class="lead">Paste this snippet into any blog, Notion page or website HTML block. It loads the calculator in a compact frame — free, no signup, and inputs stay in the visitor's browser.</p>
+      <div class="embedbox">
+        <div class="embedhead"><b>English widget</b><button type="button" class="embedcopy" data-copy-target="embedCodeEn">📋 Copy embed code</button></div>
+        <code class="embed-code" id="embedCodeEn">&lt;iframe src=&quot;https://windowwaterweb-oss.github.io/print-dpi-calc/en/?embed=1&quot; width=&quot;100%&quot; height=&quot;760&quot; style=&quot;border:1px solid #dfe7f3;border-radius:14px;max-width:980px&quot; loading=&quot;lazy&quot; title=&quot;Print DPI Calculator — Bleed &amp; mm to px Converter&quot;&gt;&lt;/iframe&gt;</code>
+      </div>
+      <details class="morembed">
+        <summary>Korean widget code (한국어 위젯)</summary>
+        <div class="embedbox">
+          <div class="embedhead"><b>Korean widget</b><button type="button" class="embedcopy" data-copy-target="embedCodeKo">📋 Copy embed code</button></div>
+          <code class="embed-code" id="embedCodeKo">&lt;iframe src=&quot;https://windowwaterweb-oss.github.io/print-dpi-calc/?embed=1&quot; width=&quot;100%&quot; height=&quot;760&quot; style=&quot;border:1px solid #dfe7f3;border-radius:14px;max-width:980px&quot; loading=&quot;lazy&quot; title=&quot;인쇄 DPI·재단선 계산기&quot;&gt;&lt;/iframe&gt;</code>
+        </div>
+      </details>
+      <p class="hint" style="margin-top:8px;font-size:12px;color:var(--muted)">?embed=1 hides the intro, FAQ, embed box and footer so the calculator fills the frame, with a small “Powered by WindowWaterWeb” credit link at the bottom.</p>
+    </section>
+
+    <section class="card embed-hide" id="note">
+      <h2>Korean edition &amp; more free tools</h2>
+      <p class="lead">Need Korean print-shop specs — <b>90×50 mm business card</b>, <b>X-banner 600×1800 mm</b>, <b>vinyl banner 5000×900 mm</b>, <b>A3/A2 poster</b> and a 30-item Korean print spec bundle? Open the Korean edition.</p>
+      <p style="margin-top:10px"><a href="../"><b>인쇄·현수막 DPI·재단선(도련) 계산기 (Korean edition) →</b></a></p>
+      <p class="mininote">More free web tools: <a href="https://windowwaterweb-oss.github.io/smartseler-tools/">Smart Store margin &amp; settlement calculator</a> · <a href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">2026 year-end tax calculator</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>WindowWaterWeb Tools</b> · Free Print DPI, bleed &amp; mm↔px calculator</p>
+    <p>This page is a reference calculator. Bleed, safe margin, resolution and finishing specs vary by print shop and product — always confirm with your printer's template and file guidelines before ordering. Your inputs are calculated in this browser only and are never sent to a server.</p>
+    <p class="footlinks"><b>Free tools:</b> <a href="../">Korean edition (인쇄 DPI·재단선 계산기)</a> · <a href="https://windowwaterweb-oss.github.io/smartseler-tools/">Smart Store margin &amp; settlement calculator</a> · <a href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">2026 year-end tax calculator</a></p>
+    <p><a href="https://windowwaterweb-oss.github.io/print-dpi-calc/en/">windowwaterweb-oss.github.io/print-dpi-calc/en</a> · © 2026 WindowWaterWeb</p>
+  </div>
+</footer>
+<div id="powered">Powered by <a href="https://windowwaterweb-oss.github.io/print-dpi-calc/" target="_blank" rel="noopener">WindowWaterWeb</a> · Print DPI Calculator</div>
+
+<script>
+window.__CALC_INIT_EN = {"preset": "us-card", "unit": "in"};
+</script>
+<script src="./calc.en.js"></script>
+</body>
+</html>
