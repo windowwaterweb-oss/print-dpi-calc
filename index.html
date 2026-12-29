@@ -553,12 +553,14 @@
 
   /* ── 메인 업데이트 ── */
   var lastMemo = "";
+  var cvtSrc = "mm";
   function update() {
     var s = readState();
     var valid = isFinite(s.W) && isFinite(s.H);
     var els = document.querySelectorAll(".chip");
     for (var i = 0; i < els.length; i++) els[i].classList.toggle("active", Number(els[i].dataset.dpi) === Math.round(s.dpi));
     $("cvtDpi").textContent = Math.round(s.dpi);
+    if ($("cvtMm").value !== "" || $("cvtPx").value !== "") { if (cvtSrc === "px") cvtFromPx(); else cvtFromMm(); }
 
     if (!valid) {
       $("oFinished").textContent = "—"; $("oFinishedMm").textContent = "가로·세로를 1mm 이상 입력하세요";
@@ -642,12 +644,14 @@
 
   /* ── mm↔px 변환기 ── */
   function cvtFromMm() {
+    cvtSrc = "mm";
     var mm = n($("cvtMm").value); if (!isFinite(mm)) { $("cvtPx").value = ""; return; }
     var dpi = Math.round(readState().dpi) || 300;
     $("cvtPx").value = Math.round(mm / 25.4 * dpi);
     $("cvtHint").textContent = "px = mm ÷ 25.4 × DPI · " + trim(mm) + "mm @ " + dpi + " DPI = " + fmt(mm / 25.4 * dpi) + "px · 1mm = " + (dpi / 25.4).toFixed(2) + "px";
   }
   function cvtFromPx() {
+    cvtSrc = "px";
     var p = n($("cvtPx").value); if (!isFinite(p)) { $("cvtMm").value = ""; return; }
     var dpi = Math.round(readState().dpi) || 300;
     $("cvtMm").value = Math.round(p * 25.4 / dpi * 100) / 100;
