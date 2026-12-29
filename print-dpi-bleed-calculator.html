@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인쇄·현수막 DPI·재단선(도련)·mm↔px 변환 계산기 — 무료 | 스마트셀러 도구</title>
+<meta name="description" content="명함 90×50부터 대형 현수막 5000×900까지. 완성 사이즈(mm)·도련·안전 여백·DPI만 넣으면 작업 사이즈 픽셀, 안전 영역, 파일 비율, 인쇄소 주문 메모까지 바로 계산해 주는 무료 인쇄 계산기입니다. 프리셋 8종, 실시간 재단선 미리보기, 주문 메모 복사.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://windowwaterweb-oss.github.io/print-dpi-calc/">
+<meta name="theme-color" content="#0b1b3a">
+<meta property="og:site_name" content="스마트셀러 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://windowwaterweb-oss.github.io/print-dpi-calc/">
+<meta property="og:title" content="인쇄·현수막 DPI·재단선(도련)·mm↔px 변환 계산기">
+<meta property="og:description" content="완성 사이즈와 도련·DPI만 넣으면 작업 사이즈 픽셀, 안전 영역, 인쇄소 주문 메모까지 3초에 정리. 프리셋 8종·실시간 재단선 미리보기·주문 메모 복사 — 무료">
+<meta property="og:image" content="https://windowwaterweb-oss.github.io/print-dpi-calc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인쇄·현수막 DPI·재단선(도련)·mm↔px 변환 계산기">
+<meta name="twitter:description" content="프리셋 8종 · 실시간 재단선 미리보기 · 인쇄소 주문 메모 복사 — 무료 인쇄 계산기">
+<meta name="twitter:image" content="https://windowwaterweb-oss.github.io/print-dpi-calc/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1b3a'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='%235ef2b0' font-family='sans-serif' font-weight='700'%3Emm%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "인쇄·현수막 DPI·재단선(도련)·mm↔px 변환 계산기",
+  "url": "https://windowwaterweb-oss.github.io/print-dpi-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "inLanguage": "ko-KR",
+  "description": "완성 사이즈(mm)와 도련·안전 여백·DPI를 넣으면 완성 px, 도련 포함 작업 사이즈 px, 안전 영역, 파일 비율과 인쇄소 주문 메모를 바로 계산하는 무료 인쇄 계산기. 명함·전단지·포스터·X배너·현수막·단행본·스티커 프리셋 8종 제공.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "featureList": [
+    "국내 상업 인쇄 프리셋 8종 (명함·전단지 A4·포스터 A3·포스터 A2·X배너·대형 현수막·단행본 A5·정사각 스티커)",
+    "실시간 SVG 재단선·도련·안전선 미리보기",
+    "완성 px · 작업 캔버스 px · 안전 영역 px 계산",
+    "mm ↔ px 양방향 변환",
+    "인쇄소 주문 메모 원클릭 복사",
+    "낮은 DPI · 대형 출력 · 도련 0mm 경고"
+  ],
+  "publisher": {"@type": "Organization", "name": "스마트셀러 도구"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "인쇄 도련(재단 여유)은 몇 mm로 잡아야 하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "명함·스티커는 사방 2mm, 전단지·포스터·책자·봉투는 사방 3mm가 국내 인쇄소의 일반적인 기준입니다. 다만 같은 명함도 인쇄소에 따라 도련 1mm(작업 92×52mm)를 요청하는 곳이 있어, 주문하는 인쇄소의 작업 안내와 템플릿을 먼저 확인하는 것이 가장 정확합니다. 배경·사진은 도련 끝(작업 사이즈)까지 채우고, 글자·로고는 재단선 안쪽 3~5mm 안전 여백 안에 두세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "A4 300 DPI는 몇 픽셀인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A4 210×297mm를 300 DPI로 만들면 2,480×3,508px입니다. 도련 3mm를 더한 작업 사이즈 216×303mm는 2,551×3,579px입니다. 계산식은 mm ÷ 25.4 × DPI 입니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "현수막·X배너는 몇 DPI로 만들어야 하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "X배너 600×1800mm는 150 DPI에서 3,543×10,630px, 100 DPI에서 2,362×7,087px입니다. 5m 대형 현수막(5000×900mm)은 72~100 DPI면 충분합니다. 멀리서 볼수록 낮춰도 되고, 파일이 무거우면 1:10 축소(예: 500×90mm에 720 DPI)로 작업해 인쇄소에 알려 주세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "mm를 px로 바꾸는 공식은 무엇인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "px = mm ÷ 25.4 × DPI 입니다. 예를 들어 210mm를 300 DPI로 만들면 210 ÷ 25.4 × 300 ≈ 2,480px입니다. 반대로 px를 mm로 바꿀 때는 px × 25.4 ÷ DPI 입니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "안전 여백(안전 영역)은 얼마나 둬야 하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "재단선 안쪽으로 사방 3~5mm가 보통입니다. 재단 칼은 1~2mm 밀릴 수 있어 이름·전화번호·로고가 재단선에 붙어 있으면 잘리거나 한쪽 여백만 좁아 보입니다. 책자 내지는 제본 여유(안쪽 여백) 10~15mm를 따로 더 두세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "인쇄 파일은 어떤 색상 모드로 저장하나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "CMYK로 저장하는 것이 기본입니다. 검정 글자·바코드는 K 100% 단색으로 두고, 폰트는 아웃라인(윤곽선) 처리하고, 이미지는 링크가 아닌 임베드(포함)로 넣습니다. RGB 파일은 인쇄소에서 자동 변환되며 색이 탁해질 수 있습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "도련 0mm로 보내도 되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "도련 0mm면 재단이 1~2mm 밀릴 때 가장자리에 흰 테두리가 생길 수 있습니다. 명함·전단·포스터는 보통 2~3mm를 더합니다. 대형 현수막은 도련 0으로 재단하는 경우가 많고, 인쇄소에 따라 사방 10mm 여유를 요청하기도 하므로 주문처 안내를 따르세요."}
+    }
+  ]
+}
+</script>
+<style>
+  :root { --navy:#0b1b3a; --navy2:#123263; --mint:#5ef2b0; --mint-dark:#0e8f60; --ink:#17223a; --muted:#5c6b84; --line:#dfe7f3; --bg:#f4f7fc; --amber:#b36b00; --red:#a32a15; --blue:#2f6fd0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif; color: var(--ink); background: #fff; line-height: 1.55; word-break: keep-all; }
+  a { color: #113a7c; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d4360 100%); color: #fff; padding: 30px 0 40px; }
+  .badge { display: inline-block; font-size: 12.5px; color: #cfe0ff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); border-radius: 99px; padding: 5px 13px; }
+  h1 { margin-top: 14px; font-size: clamp(24px, 5.2vw, 40px); line-height: 1.22; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--mint); }
+  .sub { margin-top: 12px; font-size: clamp(14.5px, 1.8vw, 17px); color: #c9d8f2; max-width: 720px; }
+  .hero-notes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 12.5px; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 5px 11px; font-weight: 700; }
+  main { padding: 20px 0 56px; background: var(--bg); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; margin-top: 16px; box-shadow: 0 4px 18px rgba(16,38,77,.05); }
+  .card h2 { font-size: 19px; letter-spacing: -.4px; color: #10264d; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: #10264d; color: var(--mint); font-size: 14px; font-weight: 800; flex: none; }
+  .card .lead { margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+  .step { margin-top: 18px; }
+  .step:first-of-type { margin-top: 4px; }
+  .step-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .step-title b { font-size: 15.5px; color: #10264d; }
+  .step-title span { font-size: 12.5px; color: var(--muted); }
+
+  .presets { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .presets { grid-template-columns: repeat(2, 1fr); } }
+  .preset { border: 1.5px solid #cbd7ea; background: #fbfcff; border-radius: 12px; padding: 9px 10px; cursor: pointer; text-align: left; color: #1b2c49; font-family: inherit; transition: border-color .12s, background .12s; }
+  .preset:hover { border-color: #7ea2dd; }
+  .preset .pn { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.2px; }
+  .preset .ps { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .preset.active { border-color: var(--mint-dark); background: #e9fbf2; box-shadow: inset 0 0 0 1px var(--mint-dark); }
+  .preset.active .pn { color: #0b6e4a; }
+
+  .inputs { margin-top: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 760px) { .inputs { grid-template-columns: repeat(2, 1fr); } .inputs .f-dpi { grid-column: span 2; } }
+  label.f { display: block; font-size: 12.5px; color: #2c3b56; font-weight: 700; }
+  label.f span { display: block; font-weight: 400; color: #7a89a1; font-size: 11px; margin-bottom: 2px; }
+  input[type=number] { width: 100%; margin-top: 4px; padding: 10px 10px; font-size: 17px; border: 1.5px solid #cbd7ea; border-radius: 10px; background: #fbfcff; color: #10264d; font-weight: 700; font-family: inherit; }
+  input[type=number]:focus { outline: none; border-color: var(--mint-dark); background: #fff; }
+  .chips { margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { border: 1.2px solid #cbd7ea; background: #fff; color: #33425c; border-radius: 99px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .chip.active { background: #10264d; color: var(--mint); border-color: #10264d; }
+
+  .stage { margin-top: 16px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  .preview { border: 1px solid var(--line); border-radius: 14px; background: #f8fafe; padding: 8px; }
+  .preview svg { display: block; width: 100%; height: clamp(210px, 36vh, 350px); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: #4a5a72; padding: 4px 4px 2px; }
+  .lg { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 18px; height: 0; border-top: 2.5px solid; display: inline-block; }
+  .sw.dash { border-top-style: dashed; }
+  .sw.blue { border-color: #2f6fd0; } .sw.red { border-color: #d63a2f; } .sw.green { border-color: #0a9a63; }
+
+  .result { background: linear-gradient(150deg, #10264d, #173f7a); border-radius: 16px; padding: 16px 16px 12px; color: #fff; }
+  .result .rrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .result .rrow:last-of-type { border-bottom: none; }
+  .result .rlab { font-size: 12.5px; color: #c9d8f2; }
+  .result .rlab small { display: block; font-size: 11px; color: #9fb6da; }
+  .result .rval { text-align: right; }
+  .result .rval b { display: block; font-size: 18px; color: #fff; letter-spacing: -.2px; white-space: nowrap; }
+  .result .rval span { display: block; font-size: 12px; color: #9fb6da; margin-top: 1px; }
+  .result .rval b.big { font-size: 23px; color: var(--mint); font-weight: 800; }
+  .result .fine { margin-top: 8px; font-size: 11.5px; color: #9fb6da; line-height: 1.5; }
+  .result .color-note { margin-top: 8px; background: rgba(94,242,176,.12); border: 1px solid rgba(94,242,176,.35); border-radius: 10px; padding: 7px 10px; font-size: 12px; color: #dffcf0; line-height: 1.45; }
+
+  .warns { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .warn { border-radius: 11px; padding: 9px 12px; font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .warn.w-ok { background: #dff8ea; color: #0b6e4a; }
+  .warn.w-amber { background: #fff4d9; color: var(--amber); }
+  .warn.w-red { background: #ffe4de; color: var(--red); }
+  .warn.w-info { background: #eaf2ff; color: #24406e; }
+
+  .copybar { margin-top: 14px; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .copybtn { flex: 1 1 260px; border: 0; background: var(--mint); color: #0b1b3a; font-family: inherit; font-weight: 800; font-size: 16px; border-radius: 13px; padding: 14px 16px; cursor: pointer; border: 1.5px solid var(--mint-dark); }
+  .copybtn:hover { filter: brightness(0.97); }
+  .copybtn:active { transform: translateY(1px); }
+  details.memo { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcff; padding: 0 12px; }
+  details.memo summary { cursor: pointer; padding: 13px 0; font-size: 13px; font-weight: 700; color: #2c3b56; }
+  details.memo pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; color: #26354f; padding: 0 0 12px; margin: 0; }
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: #10264d; color: #fff; border-radius: 99px; padding: 11px 18px; font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(11,27,58,.28); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 60; max-width: calc(100vw - 32px); text-align: center; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.err { background: var(--red); }
+
+  .cvt { margin-top: 12px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+  @media (max-width: 600px) { .cvt { grid-template-columns: 1fr; } .cvt .arrow { display: none; } }
+  .cvt .arrow { font-size: 20px; color: #7a89a1; padding-bottom: 10px; text-align: center; }
+  .cvt .hint { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+  .cta-box { border: 2px solid #10264d; background: linear-gradient(160deg, #fff 0%, #eef6ff 100%); }
+  .cta-kicker { font-size: 12px; font-weight: 800; color: var(--mint-dark); letter-spacing: .02em; }
+  .cta-box h3 { margin-top: 4px; font-size: clamp(18px, 3vw, 23px); line-height: 1.3; color: #10264d; letter-spacing: -.5px; }
+  .cta-list { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 13px; color: #2c3b56; list-style: none; }
+  @media (max-width: 600px) { .cta-list { grid-template-columns: 1fr; } }
+  .cta-list li:before { content: "✓ "; color: var(--mint-dark); font-weight: 800; }
+  .cta-price { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .cta-price s { color: #8996ab; font-size: 14px; }
+  .cta-price b { font-size: 26px; color: var(--mint-dark); font-weight: 800; letter-spacing: -.5px; }
+  .cta-price span { font-size: 12.5px; color: #55647d; }
+  .cta-btn { display: block; margin-top: 12px; text-align: center; text-decoration: none; background: #10264d; color: #fff; font-weight: 800; font-size: 16px; padding: 14px 16px; border-radius: 13px; }
+  .cta-btn:hover { background: #173f7a; }
+  .cta-btn small { display: block; font-weight: 600; font-size: 11.5px; color: #9fdcc4; margin-top: 2px; }
+
+  .embed-code { margin-top: 8px; display: block; width: 100%; background: #0f1f3d; color: #cfe0ff; border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .faq-item { border-top: 1px solid #e6edf7; padding: 12px 0; }
+  .faq-item:first-of-type { border-top: 0; margin-top: 4px; }
+  .faq-item h3 { font-size: 15px; color: #10264d; letter-spacing: -.2px; }
+  .faq-item h3:before { content: "Q. "; color: var(--mint-dark); }
+  .faq-item p { margin-top: 5px; font-size: 13.5px; color: #3b4a63; line-height: 1.62; }
+  .tips { margin-top: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 640px) { .tips { grid-template-columns: 1fr; } }
+  .tip { background: #f7f9fd; border: 1px solid #e3ebf6; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #33425c; line-height: 1.5; }
+  .tip b { color: #10264d; }
+  footer { background: #0b1b3a; color: #9fb6da; padding: 22px 0 32px; font-size: 12.5px; line-height: 1.7; }
+  footer b { color: #fff; }
+  footer a { color: #cfe0ff; }
+  #powered { display: none; text-align: center; padding: 10px 0 4px; font-size: 11.5px; color: #7a89a1; }
+  #powered a { color: #33425c; font-weight: 700; }
+  body.embed header.hero, body.embed footer, body.embed #faq, body.embed #embed, body.embed #pro, body.embed #convert { display: none; }
+  body.embed #powered { display: block; }
+  body.embed main { padding-top: 10px; }
+  body.embed .card { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">무료 인쇄 도구 · 설치 없이 브라우저에서 바로</span>
+    <h1>인쇄·현수막 <em>DPI·재단선(도련)</em>·mm↔px 변환 계산기</h1>
+    <p class="sub">완성 사이즈(mm)와 도련·안전 여백·DPI만 넣으면 작업 사이즈 픽셀, 안전 영역, 인쇄소 주문 메모까지 3초에 정리돼요. 입력한 값은 서버로 보내지 않고 이 기기에서만 계산합니다.</p>
+    <div class="hero-notes">
+      <span class="pill">프리셋 8종</span>
+      <span class="pill">실시간 재단선 미리보기</span>
+      <span class="pill">주문 메모 원클릭 복사</span>
+      <span class="pill">CMYK·저해상도 경고</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" id="calc">
+      <h2><span class="num">1</span> 인쇄 규격 계산기</h2>
+      <p class="lead">품목을 고르거나 숫자를 직접 넣어 보세요. 아래 미리보기와 결과가 바로 바뀝니다.</p>
+
+      <div class="step">
+        <div class="step-title"><b>품목 프리셋</b><span>8가지 · 클릭하면 사이즈·도련·DPI가 채워집니다</span></div>
+        <div class="presets" id="presets" role="group" aria-label="인쇄 품목 프리셋"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-title"><b>사이즈 · 도련 · 해상도</b><span>단위 mm · 직접 입력하면 프리셋이 '직접 입력'으로 바뀝니다</span></div>
+        <div class="inputs">
+          <div class="field"><label class="f" for="inW"><span>완성 가로</span>W (mm)</label><input id="inW" type="number" inputmode="decimal" min="1" step="0.1" aria-label="완성 가로 mm"></div>
+          <div class="field"><label class="f" for="inH"><span>완성 세로</span>H (mm)</label><input id="inH" type="number" inputmode="decimal" min="1" step="0.1" aria-label="완성 세로 mm"></div>
+          <div class="field"><label class="f" for="inB"><span>재단 여유</span>도련 (mm)</label><input id="inB" type="number" inputmode="decimal" min="0" step="0.5" aria-label="도련 mm"></div>
+          <div class="field"><label class="f" for="inS"><span>글자·로고 안쪽</span>안전 여백 (mm)</label><input id="inS" type="number" inputmode="decimal" min="0" step="0.5" aria-label="안전 여백 mm"></div>
+          <div class="field f-dpi"><label class="f" for="inD"><span>해상도</span>DPI</label><input id="inD" type="number" inputmode="numeric" min="30" max="2400" step="1" aria-label="해상도 DPI"></div>
+        </div>
+        <div class="chips" id="dpiChips" aria-label="DPI 빠른 선택"></div>
+      </div>
+
+      <div class="stage">
+        <div class="preview">
+          <svg id="preview" role="img" aria-label="재단선·도련·안전선 미리보기" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            <span class="lg"><span class="sw blue"></span>도련(작업선 바깥)</span>
+            <span class="lg"><span class="sw red dash"></span>재단선(완성 크기)</span>
+            <span class="lg"><span class="sw green dash"></span>안전선</span>
+          </div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="rrow">
+            <div class="rlab">완성 크기<small>실제로 잘려 나오는 크기</small></div>
+            <div class="rval"><b id="oFinished">—</b><span id="oFinishedMm">—</span></div>
+          </div>
+          <div class="rrow">
+            <div class="rlab">작업 캔버스<small>도련 포함 · 이 크기로 파일을 만드세요</small></div>
+            <div class="rval"><b class="big" id="oWork">—</b><span id="oWorkMm">—</span></div>
+          </div>
+          <div class="rrow">
+            <div class="rlab">안전 영역<small>글자·로고는 이 안쪽에</small></div>
+            <div class="rval"><b id="oSafe">—</b><span id="oSafeMm">—</span></div>
+          </div>
+          <div class="rrow">
+            <div class="rlab">파일 비율</div>
+            <div class="rval"><b id="oRatio">—</b><span id="oRatioNote">가로 : 세로</span></div>
+          </div>
+          <div class="color-note" id="oColor">색상 모드 <b>CMYK</b> · 검정 글자는 K 100% · 폰트 아웃라인 · 이미지 임베드</div>
+        </div>
+      </div>
+
+      <div class="warns" id="warns" aria-live="polite"></div>
+
+      <div class="copybar">
+        <button class="copybtn" id="copyBtn" type="button">📋 인쇄소 주문 메모 복사</button>
+        <details class="memo">
+          <summary>주문 메모 미리보기</summary>
+          <pre id="memoPreview"></pre>
+        </details>
+      </div>
+      <div id="toast" role="status" aria-live="assertive"></div>
+    </section>
+
+    <section class="card" id="convert">
+      <h2><span class="num">2</span> mm ↔ px 변환기</h2>
+      <p class="lead">위에서 고른 DPI(<b id="cvtDpi">300</b> DPI) 기준으로 양방향 변환합니다. 한쪽에만 넣으면 반대쪽이 바로 바뀝니다.</p>
+      <div class="cvt">
+        <div>
+          <label class="f" for="cvtMm"><span>밀리미터</span>mm</label>
+          <input id="cvtMm" type="number" inputmode="decimal" min="0" step="0.1" aria-label="mm 입력">
+        </div>
+        <div class="arrow">⇄</div>
+        <div>
+          <label class="f" for="cvtPx"><span>픽셀</span>px</label>
+          <input id="cvtPx" type="number" inputmode="numeric" min="0" step="1" aria-label="px 입력">
+        </div>
+      </div>
+      <p class="hint" id="cvtHint">px = mm ÷ 25.4 × DPI · 예: A4 210mm @ 300 DPI = 2,480px · 1mm = 11.81px</p>
+    </section>
+
+    <section class="card cta-box" id="pro">
+      <div class="cta-kicker">인쇄 사고 0건 · 스마트셀러 도구 실무 번들</div>
+      <h3>국내 상업 인쇄 규격표 30종 + 재단선 가이드 템플릿 번들</h3>
+      <ul class="cta-list">
+        <li>규격표 30종 PDF 4쪽 (표 3쪽 + 프리프레스 체크리스트 1쪽)</li>
+        <li>Excel에서 바로 열리는 CSV 30종</li>
+        <li>재단선 가이드 템플릿 5종 (SVG + PDF 각 5개)</li>
+        <li>명함·A4·A3·X배너·스티커 정확한 mm 눈금</li>
+      </ul>
+      <div class="cta-price"><s>정가 19,900원</s><b>14,900원</b><span>얼리버드 · 2027년 1월 12일까지</span></div>
+      <a class="cta-btn" id="ctaLink" href="https://www.latpeed.com/products/7wO59?utm_source=print_dpi_calc&utm_medium=cta&utm_campaign=track_b_pilot1" target="_blank" rel="noopener">규격표 번들 보러 가기 →<small>래피드 · 결제 즉시 자동 다운로드</small></a>
+      <p class="lead" style="margin-top:8px">이 계산기의 프리셋 8종은 규격표 30종 중 일부입니다. 표에는 봉투·리플렛·책자·패키지·원형 스티커까지 더 있습니다.</p>
+    </section>
+
+    <section class="card" id="embed">
+      <h2><span class="num">3</span> 무료 임베드 위젯</h2>
+      <p class="lead">블로그·쇼핑몰·교육 사이트에 이 계산기를 그대로 붙여 쓸 수 있어요. 아래 코드를 복사해 HTML에 넣으면 끝입니다. (무료)</p>
+      <code class="embed-code" id="embedCode">&lt;iframe src="https://windowwaterweb-oss.github.io/print-dpi-calc/?embed=1" width="100%" height="760" style="border:1px solid #dfe7f3;border-radius:14px;max-width:980px" loading="lazy" title="인쇄 DPI·재단선 계산기"&gt;&lt;/iframe&gt;</code>
+      <p class="hint" style="margin-top:8px;font-size:12px;color:var(--muted)">?embed=1 로 열면 상단 소개·하단 안내를 숨긴 컴팩트 화면으로 뜨고, 맨 아래에 작은 출처 링크가 붙습니다.</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2><span class="num">4</span> 자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <h3>인쇄 도련(재단 여유)은 몇 mm로 잡아야 하나요?</h3>
+        <p>명함·스티커는 사방 2mm, 전단지·포스터·책자·봉투는 사방 3mm가 국내 인쇄소의 일반적인 기준입니다. 다만 같은 명함도 인쇄소에 따라 도련 1mm(작업 92×52mm)를 요청하는 곳이 있어, 주문하는 인쇄소의 작업 안내와 템플릿을 먼저 확인하는 것이 가장 정확합니다. 배경·사진은 도련 끝(작업 사이즈)까지 채우고, 글자·로고는 재단선 안쪽 3~5mm 안전 여백 안에 두세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>A4 300 DPI는 몇 픽셀인가요?</h3>
+        <p>A4 210×297mm를 300 DPI로 만들면 2,480×3,508px입니다. 도련 3mm를 더한 작업 사이즈 216×303mm는 2,551×3,579px입니다. 계산식은 mm ÷ 25.4 × DPI 입니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>현수막·X배너는 몇 DPI로 만들어야 하나요?</h3>
+        <p>X배너 600×1800mm는 150 DPI에서 3,543×10,630px, 100 DPI에서 2,362×7,087px입니다. 5m 대형 현수막(5000×900mm)은 72~100 DPI면 충분합니다. 멀리서 볼수록 낮춰도 되고, 파일이 무거우면 1:10 축소(예: 500×90mm에 720 DPI)로 작업해 인쇄소에 알려 주세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>mm를 px로 바꾸는 공식은 무엇인가요?</h3>
+        <p>px = mm ÷ 25.4 × DPI 입니다. 예를 들어 210mm를 300 DPI로 만들면 210 ÷ 25.4 × 300 ≈ 2,480px입니다. 반대로 px를 mm로 바꿀 때는 px × 25.4 ÷ DPI 입니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>안전 여백(안전 영역)은 얼마나 둬야 하나요?</h3>
+        <p>재단선 안쪽으로 사방 3~5mm가 보통입니다. 재단 칼은 1~2mm 밀릴 수 있어 이름·전화번호·로고가 재단선에 붙어 있으면 잘리거나 한쪽 여백만 좁아 보입니다. 책자 내지는 제본 여유(안쪽 여백) 10~15mm를 따로 더 두세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3>인쇄 파일은 어떤 색상 모드로 저장하나요?</h3>
+        <p>CMYK로 저장하는 것이 기본입니다. 검정 글자·바코드는 K 100% 단색으로 두고, 폰트는 아웃라인(윤곽선) 처리하고, 이미지는 링크가 아닌 임베드(포함)로 넣습니다. RGB 파일은 인쇄소에서 자동 변환되며 색이 탁해질 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>도련 0mm로 보내도 되나요?</h3>
+        <p>도련 0mm면 재단이 1~2mm 밀릴 때 가장자리에 흰 테두리가 생길 수 있습니다. 명함·전단·포스터는 보통 2~3mm를 더합니다. 대형 현수막은 도련 0으로 재단하는 경우가 많고, 인쇄소에 따라 사방 10mm 여유를 요청하기도 하므로 주문처 안내를 따르세요.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span> 인쇄 보내기 전 30초 팁</h2>
+      <div class="tips">
+        <div class="tip"><b>도련은 배경·사진만.</b> 배경색·사진은 작업 사이즈 끝까지 채우고, 글자·로고는 재단선 안쪽 3~5mm 안에 둡니다.</div>
+        <div class="tip"><b>검정 글자는 K 100%.</b> 작은 글자에 4도 검정을 쓰면 번지거나 겹침이 생길 수 있어요.</div>
+        <div class="tip"><b>폰트는 아웃라인, 이미지는 임베드.</b> 인쇄소에서 폰트가 바뀌거나 이미지가 빠지는 사고를 막습니다.</div>
+        <div class="tip"><b>대형은 1:10 축소.</b> 5,000×900mm를 72 DPI로 만들면 14,173px이 넘어요. 500×90mm·720 DPI로 작업하면 픽셀 수는 같습니다.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>스마트셀러 도구</b> · 무료 인쇄 도구 (인쇄·현수막 DPI·재단선(도련)·mm↔px 변환 계산기)</p>
+    <p>이 페이지는 참고용 계산 도구입니다. 도련·안전 여백·해상도·후가공 규격은 인쇄소와 상품마다 다르므로, 주문 전에 해당 인쇄소의 작업 안내와 템플릿을 먼저 확인하세요. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+    <p><a href="https://windowwaterweb-oss.github.io/print-dpi-calc/">windowwaterweb-oss.github.io/print-dpi-calc</a> · © 2026 스마트셀러 도구</p>
+  </div>
+</footer>
+<div id="powered">Powered by <a href="https://windowwaterweb-oss.github.io/print-dpi-calc/" target="_blank" rel="noopener">인쇄 DPI·재단선 계산기</a> · 스마트셀러 도구</div>
+
+<script>
+(function () {
+  "use strict";
+  var PRESETS = [
+    { id: "card",    name: "명함",         sub: "90×50 · 도련 2 · 300",     w: 90,   h: 50,   b: 2,  s: 3,   dpi: 300 },
+    { id: "a4",      name: "전단지 A4",    sub: "210×297 · 도련 3 · 300",   w: 210,  h: 297,  b: 3,  s: 3,   dpi: 300 },
+    { id: "a3",      name: "포스터 A3",    sub: "297×420 · 도련 3 · 300",   w: 297,  h: 420,  b: 3,  s: 5,   dpi: 300 },
+    { id: "a2",      name: "포스터 A2",    sub: "420×594 · 도련 3 · 200",   w: 420,  h: 594,  b: 3,  s: 5,   dpi: 200 },
+    { id: "xbanner", name: "X배너",        sub: "600×1800 · 도련 5 · 150",  w: 600,  h: 1800, b: 5,  s: 50,  dpi: 150 },
+    { id: "banner",  name: "대형 현수막",  sub: "5000×900 · 도련 0 · 72",   w: 5000, h: 900,  b: 0,  s: 100, dpi: 72  },
+    { id: "book",    name: "단행본 A5",    sub: "148×210 · 도련 3 · 300",   w: 148,  h: 210,  b: 3,  s: 5,   dpi: 300 },
+    { id: "sticker", name: "정사각 스티커", sub: "50×50 · 도련 2 · 300",     w: 50,   h: 50,   b: 2,  s: 2,   dpi: 300 }
+  ];
+  var DPI_CHIPS = [72, 100, 150, 200, 300];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { preset: "card" };
+
+  function n(v) { var x = parseFloat(v); return isFinite(x) ? x : NaN; }
+  function fmt(x) { return Math.round(x).toLocaleString("ko-KR"); }
+  function trim(x) { return (Math.round(x * 100) / 100).toLocaleString("ko-KR"); }
+  function px(mm, dpi) { return Math.round(mm / 25.4 * dpi); }
+  function gcd(a, b) { a = Math.round(a); b = Math.round(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function recommendedDpi(w, h) {
+    var m = Math.max(w, h);
+    if (m <= 450) return 300;
+    if (m <= 800) return 200;
+    if (m <= 1200) return 150;
+    if (m <= 2500) return 100;
+    return 72;
+  }
+
+  function readState() {
+    var W = n($("inW").value), H = n($("inH").value), b = n($("inB").value), s = n($("inS").value), dpi = n($("inD").value);
+    if (!(W > 0)) W = NaN; if (!(H > 0)) H = NaN;
+    if (!(b >= 0)) b = 0; if (!(s >= 0)) s = 0; if (!(dpi >= 1)) dpi = 300;
+    return { W: W, H: H, b: b, s: s, dpi: dpi };
+  }
+
+  /* ── 프리셋 버튼 ── */
+  function buildPresets() {
+    var box = $("presets");
+    box.innerHTML = "";
+    PRESETS.forEach(function (p) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "preset";
+      btn.dataset.id = p.id;
+      btn.innerHTML = '<span class="pn">' + p.name + '</span><span class="ps">' + p.sub + '</span>';
+      btn.addEventListener("click", function () { applyPreset(p.id); });
+      box.appendChild(btn);
+    });
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "preset"; c.dataset.id = "custom";
+    c.innerHTML = '<span class="pn">직접 입력</span><span class="ps">내 사이즈로 계산</span>';
+    c.addEventListener("click", function () {
+      state.preset = "custom"; markPreset(); update();
+      $("inW").focus();
+    });
+    box.appendChild(c);
+  }
+  function markPreset() {
+    var els = document.querySelectorAll(".preset");
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle("active", els[i].dataset.id === state.preset);
+    }
+  }
+  function applyPreset(id) {
+    var p = null;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) p = PRESETS[i];
+    if (!p) return;
+    state.preset = id;
+    $("inW").value = p.w; $("inH").value = p.h; $("inB").value = p.b; $("inS").value = p.s; $("inD").value = p.dpi;
+    markPreset(); update();
+  }
+
+  /* ── DPI 칩 ── */
+  function buildChips() {
+    var box = $("dpiChips");
+    DPI_CHIPS.forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.dpi = d; b.textContent = d + " DPI";
+      b.addEventListener("click", function () {
+        $("inD").value = d; state.preset = "custom"; markPreset(); update();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ── 미리보기 SVG ── */
+  function drawPreview(s) {
+    var svg = $("preview");
+    var W = s.W, H = s.H, b = s.b, safe = s.s, dpi = s.dpi;
+    var ww = W + 2 * b, wh = H + 2 * b;
+    var sw = W - 2 * safe, sh = H - 2 * safe;
+    var pad = Math.max(ww, wh) * 0.11;
+    svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (ww + 2 * pad) + " " + (wh + 2 * pad));
+    var lw = Math.max(ww, wh) * 0.0035;
+    var fsTop = pad * 0.34;
+    var fsIn = Math.max(ww, wh) * 0.024;
+    var cx = ww / 2;
+    var safeValid = sw > 0 && sh > 0;
+    var parts = [];
+    parts.push('<rect x="0" y="0" width="' + ww + '" height="' + wh + '" fill="#e6effd" stroke="#7ea2dd" stroke-width="' + lw + '"/>');
+    parts.push('<rect x="' + b + '" y="' + b + '" width="' + W + '" height="' + H + '" fill="#ffffff" stroke="#d63a2f" stroke-width="' + lw + '" stroke-dasharray="' + (lw * 5) + ' ' + (lw * 3) + '"/>');
+    if (safeValid) {
+      parts.push('<rect x="' + (b + safe) + '" y="' + (b + safe) + '" width="' + sw + '" height="' + sh + '" fill="none" stroke="#0a9a63" stroke-width="' + lw + '" stroke-dasharray="' + (lw * 2.2) + ' ' + (lw * 2.2) + '"/>');
+      parts.push('<text x="' + (b + safe + fsIn * 0.45) + '" y="' + (b + safe + fsIn * 1.25) + '" font-size="' + fsIn + '" font-weight="700" fill="#0a9a63" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif">안전 영역 ' + trim(sw) + ' × ' + trim(sh) + ' mm</text>');
+    }
+    if (b > 0) {
+      var blFs = Math.min(fsIn * 0.95, b * 1.0);
+      if (blFs > lw * 3) {
+        parts.push('<text x="' + (b + 1.2 * fsIn * 0.4) + '" y="' + (b * 0.5 + blFs * 0.36) + '" font-size="' + blFs + '" font-weight="800" fill="#2f6fd0" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif">도련 ' + trim(b) + 'mm</text>');
+      }
+    }
+    parts.push('<text x="' + cx + '" y="' + (-pad * 0.30) + '" text-anchor="middle" font-size="' + fsTop + '" font-weight="800" fill="#10264d" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif">완성 ' + trim(W) + ' × ' + trim(H) + ' mm</text>');
+    parts.push('<text x="' + cx + '" y="' + (wh + pad * 0.62) + '" text-anchor="middle" font-size="' + (fsTop * 0.72) + '" font-weight="700" fill="#2f6fd0" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans KR,sans-serif">작업 사이즈 ' + trim(ww) + ' × ' + trim(wh) + ' mm (도련 ' + trim(b) + 'mm 포함) · ' + dpi + ' DPI</text>');
+    svg.innerHTML = parts.join("");
+    svg.setAttribute("aria-label", "완성 " + trim(W) + "×" + trim(H) + "mm, 도련 " + trim(b) + "mm, 안전 여백 " + trim(safe) + "mm 미리보기");
+  }
+
+  /* ── 경고 ── */
+  function warnings(s, recDpi) {
+    var out = [];
+    var W = s.W, H = s.H, b = s.b, safe = s.s, dpi = s.dpi;
+    var maxDim = Math.max(W, H), minDim = Math.min(W, H);
+    var fw = px(W, dpi), fh = px(H, dpi), ww = W + 2 * b, wh = H + 2 * b;
+    var wpxW = px(ww, dpi), wpxH = px(wh, dpi);
+
+    if (!(safe * 2 < minDim)) out.push(["red", "안전 여백(" + trim(safe) + "mm)이 완성 " + trim(minDim) + "mm의 절반 이상이에요. 안전 영역이 사라지니 안전 여백을 줄여 주세요."]);
+    if (b === 0 && maxDim <= 1200) out.push(["amber", "도련 0mm — 재단이 1~2mm 밀리면 가장자리에 흰 테두리가 생길 수 있어요. 명함·전단·포스터는 보통 사방 2~3mm를 더해요."]);
+    if (safe === 0) out.push(["amber", "안전 여백 0mm — 글자·로고가 재단선에 닿지 않게 사방 3~5mm를 두세요."]);
+    if (dpi < recDpi) out.push(["amber", "이 크기에 권장하는 해상도는 " + recDpi + " DPI예요. 지금 " + dpi + " DPI면 인쇄가 흐릿하게 나올 수 있어요."]);
+    if (maxDim > 800 && dpi >= recDpi * 1.6) out.push(["info", "대형 출력물에는 " + recDpi + " DPI면 충분해요. 해상도를 낮추면 파일이 훨씬 가벼워집니다."]);
+    if (maxDim >= 1000) out.push(["info", "대형 출력물이에요. 실제 크기 기준 72~150 DPI가 보통이고, 파일이 무거우면 1:10 축소(예: " + trim(W / 10) + "×" + trim(H / 10) + "mm @ " + (dpi * 10) + " DPI)로 작업해 인쇄소에 알려 주세요."]);
+    if (Math.max(wpxW, wpxH) >= 30000) out.push(["amber", "한 변이 " + fmt(Math.max(wpxW, wpxH)) + "px로 30,000px을 넘어요. 일부 편집 프로그램에서 열리지 않을 수 있으니 1:10 축소를 권장해요."]);
+    if (out.length === 0) out.push(["ok", "이대로 주문해도 좋아요. 색상 모드 CMYK · 폰트 아웃라인 · 이미지 임베드만 잊지 마세요."]);
+    return out;
+  }
+
+  /* ── 주문 메모 ── */
+  function memoText(s, presetName) {
+    var W = s.W, H = s.H, b = s.b, safe = s.s, dpi = s.dpi;
+    var ww = W + 2 * b, wh = H + 2 * b, sw = W - 2 * safe, sh = H - 2 * safe;
+    var lines = [
+      "[인쇄소 주문 메모]",
+      "품목: " + (presetName || "직접 입력") + " (" + trim(W) + "×" + trim(H) + "mm)",
+      "완성 사이즈: " + trim(W) + " × " + trim(H) + " mm",
+      "도련(재단 여유): 사방 " + trim(b) + " mm → 작업 사이즈 " + trim(ww) + " × " + trim(wh) + " mm",
+      "해상도: " + dpi + " DPI",
+      "· 완성 px: " + fmt(px(W, dpi)) + " × " + fmt(px(H, dpi)) + " px",
+      "· 작업 px(도련 포함): " + fmt(px(ww, dpi)) + " × " + fmt(px(wh, dpi)) + " px",
+      "안전 여백: 재단선 안쪽 사방 " + trim(safe) + " mm (안전 영역 " + trim(sw) + " × " + trim(sh) + " mm, " + fmt(px(sw, dpi)) + " × " + fmt(px(sh, dpi)) + " px)",
+      "색상 모드: CMYK (검정 글자 K 100%, 폰트 아웃라인, 이미지 임베드)",
+      "파일: PDF (재단선·도련 가이드 포함)"
+    ];
+    return lines.join("\n");
+  }
+
+  function presetName() {
+    if (state.preset === "custom") return "직접 입력";
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === state.preset) return PRESETS[i].name;
+    return "직접 입력";
+  }
+
+  /* ── 메인 업데이트 ── */
+  var lastMemo = "";
+  function update() {
+    var s = readState();
+    var valid = isFinite(s.W) && isFinite(s.H);
+    var els = document.querySelectorAll(".chip");
+    for (var i = 0; i < els.length; i++) els[i].classList.toggle("active", Number(els[i].dataset.dpi) === Math.round(s.dpi));
+    $("cvtDpi").textContent = Math.round(s.dpi);
+
+    if (!valid) {
+      $("oFinished").textContent = "—"; $("oFinishedMm").textContent = "가로·세로를 1mm 이상 입력하세요";
+      $("oWork").textContent = "—"; $("oWorkMm").textContent = "—";
+      $("oSafe").textContent = "—"; $("oSafeMm").textContent = "—";
+      $("oRatio").textContent = "—";
+      $("warns").innerHTML = '<div class="warn w-red">가로(W)·세로(H)에 0보다 큰 숫자를 넣어 주세요.</div>';
+      $("memoPreview").textContent = "";
+      lastMemo = "";
+      return;
+    }
+    var W = s.W, H = s.H, b = s.b, safe = s.s, dpi = s.dpi;
+    var ww = W + 2 * b, wh = H + 2 * b;
+    var sw = W - 2 * safe, sh = H - 2 * safe;
+    var safeValid = sw > 0 && sh > 0;
+    var rec = state.preset === "custom" ? recommendedDpi(W, H) : (function () { for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === state.preset) return PRESETS[i].dpi; return recommendedDpi(W, H); })();
+
+    $("oFinished").textContent = fmt(px(W, dpi)) + " × " + fmt(px(H, dpi)) + " px";
+    $("oFinishedMm").textContent = trim(W) + " × " + trim(H) + " mm";
+    $("oWork").textContent = fmt(px(ww, dpi)) + " × " + fmt(px(wh, dpi)) + " px";
+    $("oWorkMm").textContent = trim(ww) + " × " + trim(wh) + " mm (도련 " + trim(b) + "mm 포함)";
+    if (safeValid) {
+      $("oSafe").textContent = fmt(px(sw, dpi)) + " × " + fmt(px(sh, dpi)) + " px";
+      $("oSafeMm").textContent = trim(sw) + " × " + trim(sh) + " mm (사방 " + trim(safe) + "mm)";
+    } else {
+      $("oSafe").textContent = "없음";
+      $("oSafeMm").textContent = "안전 여백이 완성 크기의 절반 이상이에요";
+    }
+    var g = gcd(W, H);
+    var rw = Math.round(W / g), rh = Math.round(H / g);
+    var aspect = H / W;
+    $("oRatio").textContent = rw + " : " + rh;
+    $("oRatioNote").textContent = "가로 : 세로 = 1 : " + aspect.toFixed(2) + (Math.abs(aspect - 1) < 0.005 ? " (정사각형)" : "");
+
+    drawPreview(s);
+    var ws = warnings(s, rec);
+    var html = "";
+    for (var k = 0; k < ws.length; k++) html += '<div class="warn w-' + ws[k][0] + '">' + ws[k][1] + "</div>";
+    $("warns").innerHTML = html;
+
+    lastMemo = memoText(s, presetName());
+    $("memoPreview").textContent = lastMemo;
+    window.__lastMemo = lastMemo;
+    window.__calcState = { W: W, H: H, b: b, s: safe, dpi: dpi, preset: state.preset };
+  }
+
+  /* ── 복사 ── */
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.toggle("err", !!isErr);
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function doCopy() {
+    if (!lastMemo) { toast("먼저 가로·세로 사이즈를 입력해 주세요.", true); return; }
+    var text = lastMemo;
+    function done() { toast("복사했어요 ✓ 주문 메모가 클립보드에 담겼어요"); }
+    function fail() {
+      if (fallbackCopy(text)) done();
+      else toast("복사가 안 됐어요 — '주문 메모 미리보기'에서 직접 선택해 복사해 주세요.", true);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else fail();
+  }
+
+  /* ── mm↔px 변환기 ── */
+  function cvtFromMm() {
+    var mm = n($("cvtMm").value); if (!isFinite(mm)) { $("cvtPx").value = ""; return; }
+    var dpi = Math.round(readState().dpi) || 300;
+    $("cvtPx").value = Math.round(mm / 25.4 * dpi);
+    $("cvtHint").textContent = "px = mm ÷ 25.4 × DPI · " + trim(mm) + "mm @ " + dpi + " DPI = " + fmt(mm / 25.4 * dpi) + "px · 1mm = " + (dpi / 25.4).toFixed(2) + "px";
+  }
+  function cvtFromPx() {
+    var p = n($("cvtPx").value); if (!isFinite(p)) { $("cvtMm").value = ""; return; }
+    var dpi = Math.round(readState().dpi) || 300;
+    $("cvtMm").value = Math.round(p * 25.4 / dpi * 100) / 100;
+    $("cvtHint").textContent = "mm = px × 25.4 ÷ DPI · " + fmt(p) + "px @ " + dpi + " DPI = " + (p * 25.4 / dpi).toFixed(2) + "mm · 1mm = " + (dpi / 25.4).toFixed(2) + "px";
+  }
+
+  /* ── 초기화 ── */
+  function init() {
+    if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");
+    buildPresets(); buildChips();
+    ["inW", "inH", "inB", "inS", "inD"].forEach(function (id) {
+      $(id).addEventListener("input", function () { state.preset = "custom"; markPreset(); update(); });
+    });
+    $("copyBtn").addEventListener("click", doCopy);
+    $("cvtMm").addEventListener("input", cvtFromMm);
+    $("cvtPx").addEventListener("input", cvtFromPx);
+    applyPreset("a4");
+    $("cvtMm").value = 210; cvtFromMm();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>
